@@ -21,7 +21,7 @@
   --bit-net-bg:  rgba(0,255,136,0.18);
   --bit-host-bg: rgba(0,229,255,0.14);
   --bit-off-bg:  rgba(255,255,255,0.04);
-  --bit-off-c:   #3a5068;
+  --bit-off-c:   #7d93a8;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -127,7 +127,7 @@ header {
 .field .err-msg { font-size: 0.68rem; color: var(--error); font-family: var(--mono); min-height: 1em; }
 
 /* ── BUTTONS ── */
-.btn-row { margin-top: 1.2rem; display: flex; gap: 0.8rem; }
+.btn-row { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
 button {
   font-family: var(--sans); font-weight: 700;
   letter-spacing: 0.15em; text-transform: uppercase;
@@ -138,7 +138,7 @@ button {
 }
 #calcBtn {
   background: var(--accent); color: #000;
-  flex: 1; font-size: clamp(0.8rem, 3vw, 0.95rem);
+  flex: 1 1 auto; font-size: clamp(0.8rem, 3vw, 0.95rem);
   padding: 0.85rem 1.5rem; min-height: 48px;
 }
 #calcBtn:hover { background: #fff; box-shadow: 0 0 28px rgba(0,229,255,0.4); }
@@ -149,6 +149,7 @@ button {
   font-size: clamp(0.75rem, 2.5vw, 0.85rem);
   padding: 0.85rem 1.2rem; min-height: 48px;
 }
+@media (max-width: 480px) { #resetBtn { flex: 1 1 auto; } }
 #resetBtn:hover { border-color: var(--muted); color: var(--text); }
 
 /* ── RESULTS ── */
@@ -173,13 +174,17 @@ button {
 .result-cell:hover { background: #111820; }
 .result-cell.highlight { background: #071215; }
 .result-cell.highlight .result-value { color: var(--green); }
-.result-key { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-.result-value { font-family: var(--mono); font-size: 0.95rem; color: #fff; word-break: break-all; padding-right: 2.5rem; }
+.result-key { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-right: 3.4rem; }
+.result-value { font-family: var(--mono); font-size: 0.95rem; color: #fff; overflow-wrap: anywhere; padding-right: 3.4rem; }
 .copy-btn {
   position: absolute; top: 0.6rem; right: 0.6rem;
   background: transparent; border: 1px solid var(--border);
   color: var(--muted); font-size: 0.55rem; letter-spacing: 0.1em;
   padding: 3px 7px; font-family: var(--mono); opacity: 1;
+}
+/* Tactile : bouton plus grand */
+@media (pointer: coarse) {
+  .copy-btn { top: 0.5rem; right: 0.5rem; min-width: 58px; min-height: 44px; font-size: 0.65rem; letter-spacing: 0.04em; }
 }
 @media (hover: hover) and (pointer: fine) {
   .copy-btn { opacity: 0; }
@@ -235,7 +240,6 @@ button {
   display: grid; grid-template-columns: repeat(2, 1fr);
   gap: 0.7rem; padding: 0.6rem 1rem;
 }
-@media (max-width: 320px) { .and-mobile { grid-template-columns: 1fr; } }
 
 .octet-card {
   background: #060b0f; border: 1px solid var(--border);
@@ -270,6 +274,11 @@ button {
 .and-bits-group .bit { width: 14px; height: 14px; font-size: 0.58rem; }
 /* mobile */
 .octet-bits    .bit { width: 17px; height: 17px; font-size: 0.62rem; }
+@media (max-width: 480px) {
+  .and-mobile { grid-template-columns: 1fr; }
+  .octet-bits .bit { width: 22px; height: 22px; font-size: 0.8rem; }
+  .octet-hdr, .octet-lbl { font-size: 0.7rem; }
+}
 /* net binary row */
 .nbr-bits      .bit { width: 15px; height: 15px; font-size: 0.6rem; }
 
@@ -304,6 +313,7 @@ button {
 .nbr-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0.2rem 1rem 0.6rem; }
 .nbr-row { display: flex; gap: 4px; flex-wrap: nowrap; align-items: center; }
 .nbr-bits { display: flex; gap: 2px; }
+@media (max-width: 660px) { .nbr-row { flex-wrap: wrap; } }
 .nbr-legend { display: flex; flex-wrap: wrap; gap: 0.7rem; padding: 0.4rem 1rem 0.7rem; border-top: 1px solid var(--border); }
 
 footer {
@@ -567,7 +577,7 @@ function renderNetBinary(netO, cidr) {
 
 // ─── Layout switch ────────────────────────────────────────────────────────
 function applyLayout() {
-  const m = window.innerWidth < 560;
+  const m = window.innerWidth < 660;
   $('andDesktop').style.display = m ? 'none' : 'block';
   $('andMobile').style.display  = m ? 'grid'  : 'none';
 }
@@ -638,6 +648,7 @@ function flash(btn, txt, color) {
   setTimeout(()=>{ btn.textContent = o; btn.style.color = ''; }, 1200);
 }
 function fallbackCopy(val) {
+  const prev = document.activeElement;
   const ta = document.createElement('textarea');
   ta.value = val; ta.setAttribute('readonly', '');
   ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -645,6 +656,7 @@ function fallbackCopy(val) {
   let ok = false;
   try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
   ta.remove();
+  if (prev) prev.focus({ preventScroll: true });
   return ok;
 }
 function copyVal(btn, val) {
