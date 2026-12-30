@@ -2,9 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SubNet Calc — IPv4</title>
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg:      #080c10;
@@ -15,14 +14,14 @@
   --green:   #00ff88;
   --orange:  #ff6b35;
   --text:    #c9d6e3;
-  --muted:   #4a5f72;
+  --muted:   #7d93a8;
   --error:   #ff4d6d;
   --mono:    'Share Tech Mono', monospace;
   --sans:    'Rajdhani', sans-serif;
   --bit-net-bg:  rgba(0,255,136,0.18);
   --bit-host-bg: rgba(0,229,255,0.14);
   --bit-off-bg:  rgba(255,255,255,0.04);
-  --bit-off-c:   #3a5068;
+  --bit-off-c:   #7d93a8;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -128,7 +127,7 @@ header {
 .field .err-msg { font-size: 0.68rem; color: var(--error); font-family: var(--mono); min-height: 1em; }
 
 /* ── BUTTONS ── */
-.btn-row { margin-top: 1.2rem; display: flex; gap: 0.8rem; }
+.btn-row { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
 button {
   font-family: var(--sans); font-weight: 700;
   letter-spacing: 0.15em; text-transform: uppercase;
@@ -139,7 +138,7 @@ button {
 }
 #calcBtn {
   background: var(--accent); color: #000;
-  flex: 1; font-size: clamp(0.8rem, 3vw, 0.95rem);
+  flex: 1 1 auto; font-size: clamp(0.8rem, 3vw, 0.95rem);
   padding: 0.85rem 1.5rem; min-height: 48px;
 }
 #calcBtn:hover { background: #fff; box-shadow: 0 0 28px rgba(0,229,255,0.4); }
@@ -150,6 +149,7 @@ button {
   font-size: clamp(0.75rem, 2.5vw, 0.85rem);
   padding: 0.85rem 1.2rem; min-height: 48px;
 }
+@media (max-width: 480px) { #resetBtn { flex: 1 1 auto; } }
 #resetBtn:hover { border-color: var(--muted); color: var(--text); }
 
 /* ── RESULTS ── */
@@ -174,19 +174,25 @@ button {
 .result-cell:hover { background: #111820; }
 .result-cell.highlight { background: #071215; }
 .result-cell.highlight .result-value { color: var(--green); }
-.result-key { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-.result-value { font-family: var(--mono); font-size: 0.95rem; color: #fff; word-break: break-all; padding-right: 2.5rem; }
+.result-key { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-right: 3.4rem; }
+.result-value { font-family: var(--mono); font-size: 0.95rem; color: #fff; overflow-wrap: anywhere; padding-right: 3.4rem; }
 .copy-btn {
   position: absolute; top: 0.6rem; right: 0.6rem;
   background: transparent; border: 1px solid var(--border);
   color: var(--muted); font-size: 0.55rem; letter-spacing: 0.1em;
   padding: 3px 7px; font-family: var(--mono); opacity: 1;
 }
+/* Tactile : bouton plus grand */
+@media (pointer: coarse) {
+  .copy-btn { top: 0.5rem; right: 0.5rem; min-width: 58px; min-height: 44px; font-size: 0.65rem; letter-spacing: 0.04em; }
+}
 @media (hover: hover) and (pointer: fine) {
   .copy-btn { opacity: 0; }
   .result-cell:hover .copy-btn { opacity: 1; }
 }
 .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+.copy-btn:focus-visible { opacity: 1; outline: 1px solid var(--accent); outline-offset: 2px; }
+.result-cell:focus-within .copy-btn { opacity: 1; }
 .copy-btn:active { transform: scale(0.95); }
 
 /* ── AND SECTION ── */
@@ -234,7 +240,6 @@ button {
   display: grid; grid-template-columns: repeat(2, 1fr);
   gap: 0.7rem; padding: 0.6rem 1rem;
 }
-@media (max-width: 320px) { .and-mobile { grid-template-columns: 1fr; } }
 
 .octet-card {
   background: #060b0f; border: 1px solid var(--border);
@@ -269,6 +274,11 @@ button {
 .and-bits-group .bit { width: 14px; height: 14px; font-size: 0.58rem; }
 /* mobile */
 .octet-bits    .bit { width: 17px; height: 17px; font-size: 0.62rem; }
+@media (max-width: 480px) {
+  .and-mobile { grid-template-columns: 1fr; }
+  .octet-bits .bit { width: 22px; height: 22px; font-size: 0.8rem; }
+  .octet-hdr, .octet-lbl { font-size: 0.7rem; }
+}
 /* net binary row */
 .nbr-bits      .bit { width: 15px; height: 15px; font-size: 0.6rem; }
 
@@ -303,6 +313,7 @@ button {
 .nbr-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0.2rem 1rem 0.6rem; }
 .nbr-row { display: flex; gap: 4px; flex-wrap: nowrap; align-items: center; }
 .nbr-bits { display: flex; gap: 2px; }
+@media (max-width: 660px) { .nbr-row { flex-wrap: wrap; } }
 .nbr-legend { display: flex; flex-wrap: wrap; gap: 0.7rem; padding: 0.4rem 1rem 0.7rem; border-top: 1px solid var(--border); }
 
 footer {
@@ -341,7 +352,7 @@ footer {
       </div>
       <div class="field">
         <label for="maskInput">Masque de sous-réseau</label>
-        <input type="text" id="maskInput" inputmode="decimal"
+        <input type="text" id="maskInput"
                placeholder="255.255.255.0  ou  /24" maxlength="19"
                autocomplete="off" spellcheck="false" autocorrect="off">
         <div class="hint">décimal pointé ou CIDR (/0–/32)</div>
@@ -419,7 +430,7 @@ footer {
 
   </div><!-- #results -->
 
-  <footer>IPv4 &bull; RFC 950 &bull; ET logique bit à bit &bull; Calcul 100% local</footer>
+  <footer>IPv4 &bull; RFC 950 / RFC 3021 &bull; ET logique bit à bit &bull; Calcul 100% local</footer>
 </div>
 
 <script>
@@ -440,10 +451,11 @@ function cidrToMask(n) {
 }
 function parseMask(s) {
   s = (s||'').trim();
-  if (s.startsWith('/')) { const n=parseInt(s.slice(1)); return isNaN(n)?null:cidrToMask(n); }
-  if (/^\d{1,2}$/.test(s))  { const n=parseInt(s);         return isNaN(n)?null:cidrToMask(n); }
-  const p=s.split('.'); if(p.length!==4) return null;
-  const n=p.map(Number); if(n.some(v=>isNaN(v)||v<0||v>255)) return null;
+  const c = s.match(/^\/?(\d{1,2})$/);
+  if (c) return cidrToMask(parseInt(c[1], 10));
+  if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(s)) return null;
+  const n = s.split('.').map(x => parseInt(x, 10));
+  if (n.some(v => v > 255)) return null;
   const v=(n[0]<<24)|(n[1]<<16)|(n[2]<<8)|n[3];
   const inv=(~v)>>>0; if((inv&(inv+1))!==0) return null;
   return n;
@@ -512,7 +524,6 @@ function renderDesktop(ipO, maskO, netO, cidr) {
 // ─── Mobile octet cards render ────────────────────────────────────────────
 function renderMobile(ipO, maskO, netO, cidr) {
   const wrap=$('andMobile'); wrap.innerHTML='';
-  let gi=0;
   ipO.forEach((ipB, oi) => {
     const mB=maskO[oi], nB=netO[oi];
     const card=document.createElement('div'); card.className='octet-card';
@@ -543,7 +554,6 @@ function renderMobile(ipO, maskO, netO, cidr) {
     card.appendChild(mkRow('=','res', nB, (v,gidx)=>resCls(v,gidx<cidr)));
 
     wrap.appendChild(card);
-    gi+=8;
   });
 }
 
@@ -556,7 +566,7 @@ function renderNetBinary(netO, cidr) {
     for(let bit_=7;bit_>=0;bit_--) {
       const v=(b>>bit_)&1, net=gi<cidr;
       const d=document.createElement('div');
-      d.className='bit nbr-bits '+(v?(net?'bit-res-net':'bit-res-host'):'bit-res-0');
+      d.className='bit '+(v?(net?'bit-res-net':'bit-res-host'):'bit-res-0');
       d.style.cssText='width:15px;height:15px;font-size:0.6rem;';
       d.textContent=v; g.appendChild(d); gi++;
     }
@@ -567,7 +577,7 @@ function renderNetBinary(netO, cidr) {
 
 // ─── Layout switch ────────────────────────────────────────────────────────
 function applyLayout() {
-  const m = window.innerWidth < 560;
+  const m = window.innerWidth < 660;
   $('andDesktop').style.display = m ? 'none' : 'block';
   $('andMobile').style.display  = m ? 'grid'  : 'none';
 }
@@ -579,7 +589,7 @@ function calculate() {
   let ok=true;
 
   const ip=parseIP($('ipInput').value);
-  if(!ip){$('ipErr').textContent='⚠ Adresse IP invalide';$('ipInput').classList.add('error');ok=false;}
+  if(!ip){$('ipErr').textContent=$('ipInput').value.includes('/')?"⚠ Saisissez seulement l'adresse ; le /CIDR va dans le masque":'⚠ Adresse IP invalide';$('ipInput').classList.add('error');ok=false;}
 
   const mask=parseMask($('maskInput').value);
   if(!mask){$('maskErr').textContent='⚠ Masque invalide (ex: 255.255.255.0 ou /24)';$('maskInput').classList.add('error');ok=false;}
@@ -593,9 +603,9 @@ function calculate() {
   const bcastN= (netN|wildN)>>>0;
   const cidr  = maskToCIDR(mask);
   const total = wildN+1;
-  const usable= total>2?total-2:0;
-  const firstN= cidr===32?netN:(netN+1)>>>0;
-  const lastN = cidr===32?netN:(bcastN-1)>>>0;
+  const usable= cidr===32?1:cidr===31?2:total-2;
+  const firstN= cidr>=31?netN:(netN+1)>>>0;
+  const lastN = cidr>=31?bcastN:(bcastN-1)>>>0;
   const netO  = toOct(netN);
 
   // Summary
@@ -606,7 +616,7 @@ function calculate() {
     {k:'Notation CIDR',               v:'/'+cidr},
     {k:'Adresse de diffusion',        v:dot(toOct(bcastN))},
     {k:"Plage d'hôtes",               v:cidr===32?dot(toOct(netN)):dot(toOct(firstN))+' — '+dot(toOct(lastN))},
-    {k:'Adresses utilisables',        v:usable.toLocaleString('fr-FR')+(cidr===32?' (loopback/P2P)':'')},
+    {k:'Adresses utilisables',        v:usable.toLocaleString('fr-FR')+(cidr===32?' (hôte unique, loopback/P2P)':cidr===31?' (RFC 3021, P2P)':'')},
     {k:'Adresse IP saisie',           v:dot(ip)},
   ];
   const rg=$('resultsGrid'); rg.innerHTML='';
@@ -632,11 +642,31 @@ function calculate() {
     setTimeout(()=>$('results').scrollIntoView({behavior:'smooth',block:'start'}),120);
 }
 
+function flash(btn, txt, color) {
+  const o = btn.dataset.label || btn.textContent; btn.dataset.label = o;
+  btn.textContent = txt; btn.style.color = color;
+  setTimeout(()=>{ btn.textContent = o; btn.style.color = ''; }, 1200);
+}
+function fallbackCopy(val) {
+  const prev = document.activeElement;
+  const ta = document.createElement('textarea');
+  ta.value = val; ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  if (prev) prev.focus({ preventScroll: true });
+  return ok;
+}
 function copyVal(btn, val) {
-  navigator.clipboard.writeText(val).then(()=>{
-    const o=btn.textContent; btn.textContent='✓ OK'; btn.style.color='var(--green)';
-    setTimeout(()=>{btn.textContent=o;btn.style.color='';},1200);
-  }).catch(()=>{});
+  const ok = () => flash(btn, '✓ OK', 'var(--green)');
+  const ko = () => flash(btn, '✗ ERR', 'var(--error)');
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(val).then(ok).catch(() => { fallbackCopy(val) ? ok() : ko(); });
+  } else {
+    fallbackCopy(val) ? ok() : ko();
+  }
 }
 
 $('calcBtn').addEventListener('click', calculate);
@@ -649,6 +679,9 @@ $('resetBtn').addEventListener('click', ()=>{
 });
 [$('ipInput'),$('maskInput')].forEach(el=>
   el.addEventListener('keydown',e=>{if(e.key==='Enter')calculate();})
+);
+['ipInput','maskInput'].forEach(id=>
+  $(id).addEventListener('input',()=>{ $('results').classList.remove('visible'); })
 );
 window.addEventListener('resize',()=>{
   if($('results').classList.contains('visible')) applyLayout();
